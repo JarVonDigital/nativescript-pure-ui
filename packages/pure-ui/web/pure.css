@@ -48,6 +48,7 @@
   --pure-gap: 8px;
   --pure-press: 44px;
   --pure-press-small: 36px;
+  --pure-icon-button: 40px;
   --pure-press-touch: 48px;
   --pure-press-small-touch: 44px;
   --pure-pad: 18px;
@@ -104,6 +105,7 @@
   :where(.pure) {
     --pure-press: var(--pure-press-touch);
     --pure-press-small: var(--pure-press-small-touch);
+    --pure-icon-button: var(--pure-press-small-touch);
   }
 }
 

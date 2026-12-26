@@ -116,7 +116,7 @@ The [component guide](packages/pure-ui/README.md) lists every part with its inpu
 
 ## Icons
 
-The library comes with 130 [Iconoir](https://iconoir.com) drawings, the same on iPhone, iPad, Mac and the web. One call before the
+The library comes with 181 [Iconoir](https://iconoir.com) drawings, the same on iPhone, iPad, Mac and the web. One call before the
 app starts shows them wherever the app asks for an icon by Apple's name, in bars, menus and pages:
 
 ```ts
@@ -124,11 +124,16 @@ import { installIcons, registerIcons } from '@jarvondigital/pure-ui';
 
 registerIcons({ kite: 'M12 2L20 10L12 22L4 10Z' });   // your own, on a 24 by 24 grid
 installIcons({ wind: 'kite' });                       // Apple's name, and the drawing to show for it
+
+declare module '@jarvondigital/pure-ui/src/icons/icons' {
+  interface OwnIcons { kite: true }                   // now the compiler knows the name, and refuses a misspelled one
+}
 ```
 
 `symbol: 'calendar'` and `sys://calendar` stay as they are, and `sys://` takes Iconoir's names too, such as `sys://book-solid`.
 A name without a drawing shows Apple's symbol. Leave out the call to keep Apple's symbols everywhere. On the web, use
-`<pure-icon name="calendar" />`. To add more of Iconoir, put the name in `tools/icon-names.mjs` and run `node tools/make-icons.mjs`.
+`<pure-icon name="calendar" />`, or `<button pureIcon="trash" label="Delete">` for a button that is only an icon: its name shows on
+hover, focus and press and hold. To add more of Iconoir, put the name in `tools/icon-names.mjs` and run `node tools/make-icons.mjs`.
 
 ## On the web
 

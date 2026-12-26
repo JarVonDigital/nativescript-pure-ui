@@ -73,8 +73,11 @@ ${icons.map(([name, d]) => `  '${name}': ${text(d)},`).join('\n')}
 /** A line on a 24 by 24 grid as an SVG path, or a line with filled shapes. The apps draw absolute M, L, C and Z only. */
 export type Drawing = string | { readonly fill: readonly string[]; readonly line: string };
 
-/** A built-in name (Iconoir's own), or one an app registered. */
-export type IconName = keyof typeof ICONS | (string & {});
+/** The names of an app's own icons, so the compiler knows them too. An app adds to it: see the README. */
+export interface OwnIcons {}
+
+/** A built-in name, or one of the app's own. Any other would show nothing, so the compiler refuses it. */
+export type IconName = keyof typeof ICONS | keyof OwnIcons;
 
 /** How thick the line is, on the 24 by 24 grid. */
 export const ICON_LINE = 1.7;

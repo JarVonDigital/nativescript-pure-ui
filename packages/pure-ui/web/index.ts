@@ -1,6 +1,7 @@
 /* The web twins of the parts in ../src/kit, under the same pure- selectors. Put them inside `.pure` and load pure.css. */
 export * from './icon';
-export { ICONS, registerIcons, type Drawing, type IconName } from '../src/icons/icons';
+export * from './icon-button';
+export { ICONS, registerIcons, type Drawing, type IconName, type OwnIcons } from '../src/icons/icons';
 export * from './motion';
 export * from './ask';
 export * from './beside';
