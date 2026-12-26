@@ -164,11 +164,10 @@ export class PicturePanelComponent {
    * words and shade move up by `shift` to stay on the bottom edge, and go under the page's name. `step` moves the name aside.
    */
   ride(shift: number, step = 0): void {
-    const native = (ref?: ElementRef<View>) => ref?.nativeElement.nativeViewProtected as UIView | undefined;
-    const low = native(this.low()), shade = native(this.shade()), name = this.name()?.nativeElement;
-    for (const view of [low, shade]) if (view) view.transform = CGAffineTransformMakeTranslation(0, shift);
+    // NativeScript's own properties: after a layout, a transform set natively leaves the view in the wrong place.
+    for (const part of [this.low(), this.shade()]) if (part) part.nativeElement.translateY = shift;
     this.goUnder();
-    // NativeScript's own property: a transform set natively is lost when the label is laid out again.
+    const name = this.name()?.nativeElement;
     if (name) name.translateX = step;
   }
 
