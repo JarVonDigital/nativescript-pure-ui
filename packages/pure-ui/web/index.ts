@@ -9,6 +9,7 @@ export * from './confirm-item';
 export * from './deck';
 export * from './figures';
 export * from './time-tile';
+export * from './keep-clear';
 export * from './line-row';
 export * from './line-tabs';
 export * from './menu';

@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, output, signal } from '@angular/core';
-import { wordsOpacity } from '../src/look';
+import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { PureIcon } from './icon';
+import { PureKeepClear } from './keep-clear';
 import type { IconName } from '../src/icons/icons';
 
 export interface Fact {
@@ -8,6 +8,9 @@ export interface Fact {
   value: string;
   label: string;
 }
+
+/** The soft edge under the page's name, as in the styles. */
+const EDGE = 24;
 
 /** The photo the last panel showed, so a new page's photo can fade in over it, in place. */
 let lastPhoto = '';
@@ -24,8 +27,8 @@ let lastPhoto = '';
     <div class="photos" aria-hidden="true">
       @for (p of photos(); track p.src) {<img [src]="p.src" alt="" [class.over]="!$first" [style.object-position]="p.focus + '% 0'" />}
     </div>
-    <div class="top"><h1>{{ title() }}</h1><ng-content select="[top]" /></div>
-    <div class="words">
+    <div class="top" #name><h1>{{ title() }}</h1><ng-content select="[top]" /></div>
+    <div class="words" #words>
       @for (record of [heading()]; track record) {
         <div class="record pure-words">
           @if (tag()) {<span class="tag pure-glass-photo">{{ tag() }}</span>}
@@ -71,6 +74,8 @@ export class PurePicturePanel {
     return before && before !== now.src ? [{ src: before, focus: 50 }, now] : [now];
   });
 
+  private readonly name = viewChild.required<ElementRef<HTMLElement>>('name');
+  private readonly words = viewChild.required<ElementRef<HTMLElement>>('words');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly window = inject(DOCUMENT).defaultView!;
 
@@ -82,12 +87,22 @@ export class PurePicturePanel {
       shown = lastPhoto = now;
     });
 
+    const clear = inject(PureKeepClear);
     const zone = inject(NgZone);
     const destroyed = inject(DestroyRef);
-    afterNextRender(() =>
+    afterNextRender(() => {
+      destroyed.onDestroy(clear.add(this.words().nativeElement));
       zone.runOutsideAngular(() => {
-        const fold = () => this.host.style.setProperty('--words', `${wordsOpacity(this.window.scrollY)}`);
-        const size = new ResizeObserver(() => this.host.style.setProperty('--tall', `${this.host.offsetHeight}px`));
+        const [name, words] = [this.name().nativeElement, this.words().nativeElement];
+        // How much of the words has gone under the page's name. The rest stays as clear, and as easy to press, as before.
+        const fold = () => {
+          const under = this.folds() ? name.getBoundingClientRect().bottom - words.getBoundingClientRect().top : -EDGE;
+          words.style.setProperty('--under', `${Math.max(-EDGE, Math.round(under))}px`);
+        };
+        const size = new ResizeObserver(() => {
+          this.host.style.setProperty('--tall', `${this.host.offsetHeight}px`);
+          fold();
+        });
         size.observe(this.host);
         this.window.addEventListener('scroll', fold, { passive: true });
         fold();
@@ -95,13 +110,17 @@ export class PurePicturePanel {
           size.disconnect();
           this.window.removeEventListener('scroll', fold);
         });
-      }),
-    );
+      });
+    });
+  }
+
+  /** Where it is on top of the page, and folds up to its name. */
+  private folds(): boolean {
+    return getComputedStyle(this.host).getPropertyValue('--folds').trim() === '1';
   }
 
   /** Reaching a folded button with the keyboard opens the panel again. */
   protected show(target: HTMLElement): void {
-    const folds = getComputedStyle(this.host).getPropertyValue('--folds').trim() === '1';
-    if (folds && target.closest('.words') && target.matches(':focus-visible') && this.window.scrollY > 0) this.window.scrollTo({ top: 0 });
+    if (this.folds() && target.closest('.words') && target.matches(':focus-visible') && this.window.scrollY > 0) this.window.scrollTo({ top: 0 });
   }
 }

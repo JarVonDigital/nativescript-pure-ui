@@ -17,6 +17,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  container-type: size;
 }
 .photos img {
   position: absolute;
@@ -35,6 +36,14 @@
   background: linear-gradient(transparent 32%, var(--pure-picture-shade) 84%);
 }
 
+@container (min-width: 600px) and (min-aspect-ratio: 5 / 4) {
+  .photos img {
+    left: auto;
+    right: 0;
+    width: max(52%, 75cqh);
+    mask-image: linear-gradient(90deg, transparent, var(--pure-picture) 45%);
+  }
+}
 @keyframes photo-in {
   from {
     opacity: 0;
@@ -59,7 +68,8 @@
 }
 
 .words {
-  opacity: var(--words-shown, 1);
+  clip-path: inset(var(--under, -24px) -20px -20px);
+  mask: linear-gradient(transparent var(--under, -24px), var(--pure-picture) calc(var(--under, -24px) + 24px)) no-clip;
 }
 
 .tag {
@@ -217,4 +227,10 @@ li .label {
 }
 .act:focus-visible {
   outline-color: var(--pure-on-picture);
+}
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  .act {
+    width: auto;
+  }
 }
