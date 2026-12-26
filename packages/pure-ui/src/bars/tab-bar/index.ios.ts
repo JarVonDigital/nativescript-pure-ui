@@ -480,6 +480,10 @@ export class AppleTabBar extends TabView {
     const look = bar.standardAppearance.copy() as UITabBarAppearance;
     for (const state of [look.compactInlineLayoutAppearance.normal, look.compactInlineLayoutAppearance.selected]) state.badgePositionAdjustment = { horizontal: slim ? SLIM_BADGE : 0, vertical: 0 };
     bar.standardAppearance = bar.scrollEdgeAppearance = look;
+    // Turned from a rail, the system has already given the bar its tall height, and the slim one hangs at its top.
+    bar.updateTraitsIfNeeded();
+    bar.invalidateIntrinsicContentSize();
+    this.ios!.view.setNeedsLayout();
   }
 
   private _iconOff = 0;
