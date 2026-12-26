@@ -1,0 +1,25 @@
+/* The web twins of the parts in ../src/kit, under the same pure- selectors. Put them inside `.pure` and load pure.css. */
+export * from './icon';
+export { ICONS, registerIcons, type Drawing, type IconName } from '../src/icons/icons';
+export * from './motion';
+export * from './ask';
+export * from './beside';
+export * from './bubble';
+export * from './confirm-item';
+export * from './deck';
+export * from './figures';
+export * from './time-tile';
+export * from './line-row';
+export * from './line-tabs';
+export * from './menu';
+export * from './message-box';
+export * from './month-bars';
+export * from './pick';
+export * from './picture-panel';
+export * from './pull';
+export * from './quick-dialog';
+export * from './saved-item';
+export * from './status';
+export * from './tick-ring';
+export * from './typing';
+export * from './whole-words';

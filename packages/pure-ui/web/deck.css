@@ -1,0 +1,169 @@
+:host {
+  container: deck / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--pure-radius-panel);
+  background: var(--pure-surface);
+  color: var(--pure-text);
+  --side: 26px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:host(:active) {
+  cursor: grabbing;
+}
+
+:host(:focus-visible) {
+  outline-offset: -3px;
+}
+
+:host(.sideways) {
+  --side: 18px;
+  touch-action: pan-y;
+}
+
+:host(.one) {
+  touch-action: auto;
+  cursor: auto;
+}
+
+header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 4px 6px 0 var(--side);
+}
+header button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  --icon-size: 20px;
+}
+header button:hover {
+  background: var(--pure-inset);
+}
+header button[aria-disabled=true] {
+  opacity: 0.3;
+  cursor: default;
+  background: none;
+}
+
+:host h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.13rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 861px) and (max-height: 700px) {
+  header {
+    height: 44px;
+  }
+  :host(:not(.sideways)) .item {
+    padding-bottom: 10px;
+  }
+}
+@container deck (max-width: 320px) {
+  header h2 {
+    font-size: 1rem;
+  }
+  header button {
+    width: 44px;
+  }
+}
+.place {
+  margin-right: 4px;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--pure-muted);
+}
+
+.view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.track,
+.item {
+  position: absolute;
+  inset: 0;
+}
+
+.item {
+  top: var(--away);
+  bottom: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 20px 16px var(--side);
+  container-type: size;
+}
+
+:host(.sideways) .item {
+  top: 0;
+  left: var(--away);
+  right: auto;
+  width: 100%;
+  padding: 2px 18px 8px;
+}
+
+.rail {
+  position: absolute;
+  left: 6px;
+  top: 56px;
+  bottom: 16px;
+  width: 6px;
+  background: repeating-linear-gradient(var(--pure-tick) 0 1px, transparent 1px 9px);
+}
+.rail i {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 12px;
+  height: var(--long, 3px);
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--pure-accent-text);
+}
+
+:host:has([foot]) .rail {
+  bottom: 66px;
+}
+
+:host(.sideways) .rail {
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: auto;
+  height: 6px;
+  margin: 4px 18px 14px;
+  background: repeating-linear-gradient(90deg, var(--pure-tick) 0 1px, transparent 1px 9px);
+}
+:host(.sideways) .rail i {
+  left: 0;
+  top: -2px;
+  width: var(--long, 3px);
+  height: 10px;
+  margin: 0 0 0 -1.5px;
+}

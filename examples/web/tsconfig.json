@@ -1,0 +1,5 @@
+{
+  "extends": "../../packages/pure-ui/web/tsconfig.json",
+  "compilerOptions": { "outDir": "../../dist/gallery", "rootDir": "../.." },
+  "files": ["main.ts"]
+}

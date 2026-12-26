@@ -1,0 +1,193 @@
+:host {
+  display: block;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.quick {
+  display: flex;
+  gap: 8px;
+  /* Room for the shadows, which scrolling would cut off. */
+  margin: -12px -16px -6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.quick button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 22px;
+  font-weight: 600;
+}
+
+.box {
+  display: flow-root;
+  border-radius: 27px;
+}
+.box:focus-within {
+  box-shadow: 0 0 0 2px var(--pure-focus), var(--pure-lift);
+}
+
+.line {
+  display: flex;
+  align-items: flex-end;
+  padding: 5px;
+}
+
+textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 132px;
+  padding: 11px 6px;
+  border: 0;
+  resize: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 22px;
+  field-sizing: content;
+}
+textarea.alone {
+  padding-left: 15px;
+}
+textarea::placeholder {
+  color: var(--pure-muted);
+  opacity: 1;
+}
+textarea:focus-visible {
+  outline: 0;
+}
+
+.round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.send {
+  background: var(--pure-sunken);
+  transition: background-color 200ms, color 200ms;
+}
+.send.ready {
+  background: var(--pure-accent);
+  color: var(--pure-on-accent);
+}
+
+.live {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.live i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pure-late);
+  animation: pure-live 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pure-live {
+  to {
+    opacity: 0.3;
+  }
+}
+.quote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 10px 0;
+  padding-left: 14px;
+  border-radius: 14px;
+  background: var(--pure-sunken);
+  font-size: 0.95rem;
+}
+.quote > span {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+}
+.quote strong,
+.quote span span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 10px 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+li {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 260px;
+  padding-left: 14px;
+  border-radius: 14px;
+  background: var(--pure-sunken);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+li > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+li img {
+  width: 36px;
+  height: 36px;
+  margin-left: -10px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+li small,
+li progress {
+  display: block;
+  width: 100%;
+}
+li small {
+  font-size: 0.87rem;
+}
+li progress {
+  height: 4px;
+  accent-color: var(--pure-accent);
+}
+li.failed small {
+  color: var(--pure-late);
+}
+
+li button,
+.quote button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  --icon-size: 16px;
+}

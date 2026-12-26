@@ -1,0 +1,24 @@
+{
+  "name": "pure-ui-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test 'packages/*/src/**/*.test.ts' 'packages/*/web/*.test.ts'",
+    "check:web": "ngc -p packages/pure-ui/web/tsconfig.json --noEmit",
+    "gallery:web": "ngc -p examples/web/tsconfig.json && esbuild dist/gallery/examples/web/main.js --bundle --format=esm --log-level=warning --outfile=dist/gallery/main.js && cp examples/web/index.html packages/pure-ui/web/pure.css dist/gallery/",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@nativescript/angular": "^22.2.0",
+    "@nativescript/core": "^9.2.2",
+    "@nativescript/types": "^9.2.1",
+    "esbuild": "^0.28.2",
+    "typescript": "~6.0"
+  }
+}

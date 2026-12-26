@@ -1,0 +1,191 @@
+/*
+ * The global styles of the web parts. Put the parts inside an element with class "pure". To restyle, set the
+ * --pure-* variables on that element; the defaults below have no specificity, so any rule of yours wins.
+ * The numbers are those of ../src/look (web.test.ts checks them).
+ */
+:where(.pure) {
+  color-scheme: light dark;
+
+  --pure-bg: #f2f2f7;
+  --pure-bubble: #f2f2f7;
+  --pure-surface: #ffffff;
+  --pure-inset: #f4f4f6;
+  --pure-sunken: #e9e9ed;
+  --pure-text: #1c1c1e;
+  --pure-muted: #62626a;
+  --pure-border: rgb(60 60 67 / 0.16);
+  --pure-field-border: #8a8a90;
+  --pure-tick: rgb(60 60 67 / 0.24);
+  --pure-accent: #0a6ce0;
+  --pure-accent-hover: #095fc6;
+  --pure-accent-soft: #e1eefd;
+  --pure-accent-text: #0862cc;
+  --pure-on-accent: #ffffff;
+  --pure-focus: #0a6ce0;
+  --pure-done: #d9d9de;
+  --pure-success: #1c7a36;
+  --pure-success-soft: #dff3e4;
+  --pure-warning: #8a5300;
+  --pure-warning-soft: #fdeed3;
+  --pure-danger: #c4261d;
+  --pure-danger-soft: #fde5e3;
+  --pure-late: #c4261d;
+  --pure-scrim: rgb(0 0 0 / 0.32);
+  --pure-lift: 0 12px 36px rgb(0 0 0 / 0.18);
+  --pure-float: 0 4px 16px rgb(0 0 0 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  --pure-glass: rgb(255 255 255 / 0.72);
+  --pure-glass-solid: #ffffff;
+  --pure-picture: #2c3440;
+  --pure-picture-shade: rgb(10 14 20 / 0.72);
+  --pure-picture-chip: rgb(255 255 255 / 0.18);
+  --pure-picture-glass: rgb(20 24 32 / 0.42);
+  --pure-picture-glass-solid: #222831;
+  --pure-picture-edge: rgb(255 255 255 / 0.24);
+  --pure-on-picture: #ffffff;
+  --pure-paper-surface: #ffffff;
+  --pure-paper-text: #1c1c1e;
+
+  --pure-gap: 8px;
+  --pure-press: 44px;
+  --pure-press-small: 36px;
+  --pure-press-touch: 48px;
+  --pure-press-small-touch: 44px;
+  --pure-pad: 18px;
+  --pure-pad-small: 14px;
+  --pure-action: 48px;
+  --pure-row: 64px;
+  --pure-picture-width: 372px;
+  --pure-radius: 12px;
+  --pure-radius-small: 9px;
+  --pure-radius-button: 16px;
+  --pure-radius-panel: 22px;
+  --pure-glass-blur: blur(22px) saturate(1.7);
+  --pure-glass-blur-small: blur(14px) saturate(1.5);
+  --pure-move-needle: 0.4s cubic-bezier(0.3, 1.35, 0.5, 1);
+  --pure-words-in: 0.2s linear;
+  --pure-photo: 0.45s linear;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.pure) {
+    --pure-bg: #000000;
+    --pure-bubble: #38383c;
+    --pure-surface: #1c1c1e;
+    --pure-inset: #2a2a2d;
+    --pure-sunken: #38383c;
+    --pure-text: #f2f2f7;
+    --pure-muted: #a5a5ad;
+    --pure-border: rgb(235 235 245 / 0.18);
+    --pure-field-border: #76767e;
+    --pure-tick: rgb(235 235 245 / 0.26);
+    --pure-accent: #0a6ce0;
+    --pure-accent-hover: #2580ee;
+    --pure-accent-soft: #14304f;
+    --pure-accent-text: #6cb0ff;
+    --pure-focus: #4c9dff;
+    --pure-done: #4a4a50;
+    --pure-success: #5fd07c;
+    --pure-success-soft: #14331d;
+    --pure-warning: #f0b454;
+    --pure-warning-soft: #3a2a0c;
+    --pure-danger: #ff7b72;
+    --pure-danger-soft: #401a17;
+    --pure-late: #ff7b72;
+    --pure-scrim: rgb(0 0 0 / 0.55);
+    --pure-lift: 0 12px 36px rgb(0 0 0 / 0.55);
+    --pure-float: 0 4px 16px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    --pure-glass: rgb(44 44 46 / 0.72);
+    --pure-glass-solid: #2c2c2e;
+  }
+}
+
+/* Sizes for a finger. */
+@media (max-width: 760px), (pointer: coarse) {
+  :where(.pure) {
+    --pure-press: var(--pure-press-touch);
+    --pure-press-small: var(--pure-press-small-touch);
+  }
+}
+
+.pure {
+  font-family: var(--pure-font, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--pure-text);
+  background: var(--pure-bg);
+}
+
+.pure *,
+.pure *::before,
+.pure *::after { box-sizing: border-box; }
+
+.pure :focus-visible { outline: 2px solid var(--pure-focus); outline-offset: 2px; }
+
+.pure .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.pure h1 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.015em; margin: 0; width: fit-content; max-width: 100%; overflow-wrap: anywhere; }
+.pure h2 { font-size: 1.1rem; font-weight: 650; margin: 0 0 0.75rem; }
+
+.pure .pure-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: var(--pure-press); min-width: var(--pure-press); padding: 0.5rem var(--pure-pad); border: 1px solid var(--pure-border); border-radius: var(--pure-radius-small); background: var(--pure-surface); color: var(--pure-text); font: inherit; font-weight: 600; cursor: pointer; transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 120ms, border-color 120ms; }
+.pure .pure-btn:hover { border-color: var(--pure-field-border); }
+.pure .pure-btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 0ms; }
+.pure .pure-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.pure .pure-btn.primary { background: var(--pure-accent); border-color: var(--pure-accent); color: var(--pure-on-accent); }
+.pure .pure-btn.primary:hover:not(:disabled) { background: var(--pure-accent-hover); border-color: var(--pure-accent-hover); }
+.pure .pure-btn.danger { color: var(--pure-danger); }
+
+.pure .pure-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--pure-muted); }
+.pure .pure-field :is(input, select, textarea) { font: inherit; font-weight: 400; min-width: 0; min-height: var(--pure-press); padding: 0.5rem 0.75rem; border: 1px solid var(--pure-field-border); border-radius: var(--pure-radius-small); background: var(--pure-surface); color: var(--pure-text); transition: border-color 120ms, box-shadow 120ms; }
+.pure .pure-field :is(input, select, textarea):hover { border-color: var(--pure-text); }
+.pure .pure-field :is(input, select, textarea).ng-invalid.ng-touched { border-color: var(--pure-danger); box-shadow: 0 0 0 1px var(--pure-danger); }
+.pure .pure-field textarea { resize: vertical; }
+
+.pure .pure-error { color: var(--pure-danger); font-size: 0.9rem; }
+
+/* Glass, only for what floats. */
+.pure .pure-glass { background: var(--pure-glass); color: var(--pure-text); box-shadow: var(--pure-float); -webkit-backdrop-filter: var(--pure-glass-blur); backdrop-filter: var(--pure-glass-blur); }
+.pure .pure-glass-photo { background: var(--pure-picture-glass); color: var(--pure-on-picture); box-shadow: inset 0 0 0 1px var(--pure-picture-edge); -webkit-backdrop-filter: var(--pure-glass-blur-small); backdrop-filter: var(--pure-glass-blur-small); }
+/* The page's action in the picture panel's corner: <button class="pure-top pure-glass-photo" top>. */
+.pure .pure-top { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1rem 0 0.75rem; border: 0; border-radius: 22px; font: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .pure .pure-glass { background: var(--pure-glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pure .pure-glass-photo { background: var(--pure-picture-glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* New words in a panel that stays fade in, in place. */
+.pure .pure-words { animation: pure-words var(--pure-words-in) both; }
+@keyframes pure-words { from { opacity: 0; } }
+
+/* A stage is the picture panel beside the list. Add "lead" where the picture leads the page. */
+.pure .pure-stage { display: grid; grid-template-columns: var(--pure-picture-width) minmax(0, 1fr); gap: var(--pure-gap); }
+.pure .pure-stage.lead { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.pure .pure-stage > pure-picture-panel { align-self: start; position: sticky; top: var(--pure-gap); min-height: calc(100svh - 2 * var(--pure-gap)); }
+
+/* No room for two side by side: the picture goes on top and folds up to the page's name as the list scrolls. */
+@media (max-width: 1080px) {
+  .pure .pure-stage,
+  .pure .pure-stage.lead { grid-template-columns: minmax(0, 1fr); }
+  .pure .pure-stage > pure-picture-panel { --folds: 1; --words-shown: var(--words, 1); z-index: 2; min-height: 480px; top: calc(84px - var(--tall, 480px)); box-shadow: 0 0 0 var(--pure-gap) var(--pure-bg); }
+}
+
+@media (min-width: 761px) and (max-width: 1080px) {
+  .pure .pure-stage > pure-picture-panel { min-height: clamp(340px, 100svh - 240px, 480px); gap: 1.5rem; padding: 20px 24px; }
+}
+
+@media (max-width: 760px) {
+  .pure .pure-stage > pure-picture-panel { min-height: 556px; padding: calc(env(safe-area-inset-top) + 20px) 20px 20px; border-radius: 0 0 28px 28px; top: calc(env(safe-area-inset-top) + 84px - var(--tall, 556px)); }
+  .pure .pure-stage > :not(pure-picture-panel) { margin-inline: var(--pure-gap); }
+  .pure .pure-field :is(input, select, textarea) { font-size: 16px; min-height: 46px; }
+}
+
+/* Safari on a touch screen zooms in on a field whose text is smaller than 16px, and stays zoomed. */
+@media (pointer: coarse) {
+  .pure.pure :is(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pure *,
+  .pure *::before,
+  .pure *::after { animation: none !important; transition: none !important; }
+}

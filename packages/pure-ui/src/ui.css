@@ -1,0 +1,84 @@
+/*
+ * Styles for the @jarvondigital/pure-ui components. Import first, then set your own --pure-* values on the same selectors.
+ * A font that is a family of its own, such as "Inter Bold", also needs its --pure-weight-* set to normal.
+ */
+:root, .ns-root, .ns-modal {
+  --pure-font: system;
+  --pure-font-strong: system;
+  --pure-weight-strong: 600;
+  --pure-font-wide: system;
+  --pure-weight-wide: 700;
+  --pure-bg: #f2f2f7;
+  --pure-surface: #ffffff;
+  --pure-inset: #f4f4f6;
+  --pure-sunken: #e9e9ed;
+  --pure-text: #1c1c1e;
+  --pure-muted: #62626a;
+  --pure-border: rgba(60, 60, 67, 0.16);
+  --pure-accent: #0a6ce0;
+  --pure-accent-soft: #e1eefd;
+  --pure-accent-text: #0862cc;
+  --pure-on-accent: #ffffff;
+  --pure-done: #d9d9de;
+  --pure-success: #1c7a36;
+  --pure-success-soft: #dff3e4;
+  --pure-warning: #8a5300;
+  --pure-warning-soft: #fdeed3;
+  --pure-danger: #c4261d;
+  --pure-danger-soft: #fde5e3;
+  --pure-picture: #2c3440;
+  --pure-picture-shade: rgba(10, 14, 20, 0.72);
+  --pure-picture-chip: rgba(255, 255, 255, 0.18);
+  --pure-picture-glass: rgba(20, 24, 32, 0.42);
+  --pure-picture-edge: rgba(255, 255, 255, 0.24);
+  --pure-on-picture: #ffffff;
+  --pure-paper-surface: #ffffff;
+  --pure-paper-text: #1c1c1e;
+}
+.ns-root.ns-dark, .ns-modal.ns-dark {
+  --pure-bg: #1c1c1e;
+  --pure-surface: #2c2c2e;
+  --pure-inset: #38383c;
+  --pure-sunken: #48484e;
+  --pure-text: #f2f2f7;
+  --pure-muted: #a5a5ad;
+  --pure-border: rgba(235, 235, 245, 0.18);
+  --pure-accent: #0a6ce0;
+  --pure-accent-soft: #14304f;
+  --pure-accent-text: #6cb0ff;
+  --pure-done: #4a4a50;
+  --pure-success: #5fd07c;
+  --pure-success-soft: #14331d;
+  --pure-warning: #f0b454;
+  --pure-warning-soft: #3a2a0c;
+  --pure-danger: #ff7b72;
+  --pure-danger-soft: #401a17;
+}
+
+.row { padding: 12 16; min-height: 52; background-color: var(--pure-bg); border-bottom-width: 0.5; border-bottom-color: var(--pure-border); }
+.row-title { font-size: 17; }
+.row-sub { font-size: 13; color: var(--pure-muted); }
+.row-icon { tint-color: var(--pure-accent); }
+.cover-ph { background-color: #E5E5EA; }
+.badge { font-size: 12; font-weight: 700; color: var(--pure-on-accent); background-color: var(--pure-accent); border-radius: 10; padding: 3 8; vertical-align: center; }
+.empty { padding: 32; text-align: center; }
+.empty-icon { width: 56; height: 56; tint-color: var(--pure-accent); margin-bottom: 12; }
+.empty-title { font-size: 20; font-weight: 600; text-align: center; }
+.empty-body { font-size: 15; color: var(--pure-muted); text-align: center; margin-top: 6; }
+.primary-btn { background-color: var(--pure-accent); color: var(--pure-on-accent); font-size: 17; font-weight: 600; text-align: center; padding: 14 20; margin: 12 16; border-radius: 14; }
+.primary-btn.pill { margin-top: 20; horizontal-align: center; }
+.sheet { background-color: var(--pure-bg); }
+.sheet-bar { padding: 14 16; }
+.sheet-action { background-color: transparent; border-width: 0; min-height: 44; min-width: 44; padding: 0 4; text-transform: none; }
+.sheet-title { font-size: 17; font-weight: 600; text-align: center; }
+.sheet-title.left { text-align: left; font-size: 17; font-weight: 700; }
+.link { color: var(--pure-accent); font-size: 17; }
+.link.strong { font-weight: 600; }
+.link.destructive { color: var(--pure-danger); padding: 20 16; }
+.form { padding-bottom: 40; }
+.form-label { font-size: 13; color: var(--pure-muted); padding: 14 16 4 16; }
+.input { background-color: var(--pure-inset); border-radius: 10; margin: 0 16; padding: 10 12; font-size: 17; border-width: 0; }
+.input.multi { height: 140; }
+.cover-ph { background-color: rgba(120,120,128,0.22); border-radius: 9; }
+.ns-dark .cover-ph { background-color: #2C2C30; }
+.ns-dark .input, .ns-dark .empty-title, .ns-dark .row-title, .ns-dark .sheet-title { color: var(--pure-text); }
