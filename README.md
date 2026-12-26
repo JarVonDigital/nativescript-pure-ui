@@ -143,6 +143,14 @@ The web parts are plain Angular components. They need no NativeScript.
 import { PureStatus, PureLineRow } from '@jarvondigital/pure-ui/web';
 ```
 
+`pure-page-header` is the line at the top of a page: the place's name, its pages with a line under the open one, and icons at the
+end. It is flat, 56 pixels high, and needs no router: give each page an `href` and go there yourself on `(opened)`.
+
+In the apps the names are the same, in one of two places. Where Apple's bar has room (a Mac, a full iPad window), give the bar a
+`head`: name, thin line and pages, and Back, the buttons and the search field stay Apple's. On a phone a row under the name
+(`<pure-page-header [photo]="true">` on a picture) has the pages, and the bar only the name. Why not one bar of our own on every
+device: it would lose what Apple's does by itself, such as the overflow menu, Back and the room it leaves for the clock.
+
 Add `@jarvondigital/pure-ui/web/pure.css` to your styles and put the parts inside an element with the class `pure`. Set the
 `--pure-*` variables on that element to use your own colors. See every part with `npm run gallery:web`, then serve `dist/gallery`.
 

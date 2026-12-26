@@ -3,15 +3,16 @@ import { ChangeDetectionStrategy, Component, inject, provideZonelessChangeDetect
 import { bootstrapApplication } from '@angular/platform-browser';
 import {
   PureAsk, PureAskDialog, PureBubble, PureConfirmItem, PureDeck, PureFigures, PureIcon, PureTimeTile, PureLineRow, PureLineTabs, PureMenu,
-  PureMessageBox, PureMonthBars, PurePick, PurePicturePanel, PureQuickDialog, PureSavedItem, PureStatus, PureTickRing, PureTyping,
+  PureMessageBox, PureMonthBars, PurePageHeader, PurePick, PurePicturePanel, PureQuickDialog, PureSavedItem, PureStatus, PureTickRing, PureTyping,
 } from '../../packages/pure-ui/web';
 
 const PHOTO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fb8de"/><stop offset="1" stop-color="#e8c9a0"/></linearGradient></defs><rect width="800" height="1000" fill="url(#s)"/><circle cx="560" cy="260" r="90" fill="#fff3d6"/><path d="M0 700l220-240 200 210 140-150 240 250v230H0z" fill="#4d6a78"/><path d="M0 820l300-160 500 190v150H0z" fill="#33495a"/></svg>')}`;
 
 @Component({
   selector: 'pure-gallery',
-  imports: [PureAskDialog, PureBubble, PureConfirmItem, PureDeck, PureFigures, PureIcon, PureTimeTile, PureLineRow, PureLineTabs, PureMenu, PureMessageBox, PureMonthBars, PurePick, PurePicturePanel, PureQuickDialog, PureSavedItem, PureStatus, PureTickRing, PureTyping],
+  imports: [PureAskDialog, PureBubble, PureConfirmItem, PureDeck, PureFigures, PureIcon, PureTimeTile, PureLineRow, PureLineTabs, PureMenu, PureMessageBox, PureMonthBars, PurePageHeader, PurePick, PurePicturePanel, PureQuickDialog, PureSavedItem, PureStatus, PureTickRing, PureTyping],
   template: `
+    <pure-page-header name="Schedule" [pages]="[{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'people', label: 'People' }]" [current]="view()" [tools]="[{ id: 'tasks', label: 'To do', icon: 'task-list' }, { id: 'phone', label: 'On your phone', icon: 'smartphone-device' }]" (opened)="$event.id === 'tasks' || $event.id === 'phone' || view.set($event.id)" />
     <div class="pure-stage">
       <pure-picture-panel [photo]="photo" title="Today" tag="Next up" heading="Design review" lead="Sam Lee." text="Walk through the new layout." action="Open" [facts]="[{ icon: 'clock', value: '10 AM', label: 'Starts' }, { icon: 'map-pin', value: 'Room 2', label: 'Where' }]">
         <button class="pure-top pure-glass-photo" type="button" top><pure-icon name="plus" />Add</button>
@@ -95,6 +96,7 @@ const PHOTO = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w
 class Gallery {
   private readonly asking = inject(PureAsk);
   protected readonly photo = PHOTO;
+  protected readonly view = signal('week');
   protected readonly tab = signal(0);
   protected readonly at = signal(0);
   protected readonly row = signal('Design review');

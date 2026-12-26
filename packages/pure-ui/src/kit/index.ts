@@ -11,6 +11,7 @@ export * from './line-row.component';
 export * from './line-tabs.component';
 export * from './message-box.component';
 export * from './month-bars.component';
+export * from './page-header.component';
 export * from './photo-fit';
 export * from './picture-panel.component';
 export * from './saved-item.component';

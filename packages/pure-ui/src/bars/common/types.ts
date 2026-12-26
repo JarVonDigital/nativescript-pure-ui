@@ -78,8 +78,25 @@ export interface AppleOverflowConfig {
   items: AppleMenuItem[];
 }
 
+/** The page header, `pure-page-header`, in Apple's bar: where you are, and the pages of that place. */
+export interface AppleBarHead {
+  name?: string;
+  /** A page with a `symbol` is that icon, with its label read aloud. */
+  pages: readonly { id: string; label: string; symbol?: SFSymbolName }[];
+  /** The id of the open page. */
+  current?: string;
+  opened: (id: string) => void;
+  /** The app's fonts and colors: `text` for the name and the open page, `muted` for the rest, `accent` for the line under it. */
+  look?: { font?: string; nameFont?: string; accent?: string; text?: string; muted?: string; line?: string };
+  /** Room before the name, so it starts where the page's own words do. */
+  inset?: number;
+}
+
 export interface AppleToolbarConfig {
   title?: string;
+  /** Drawn at the start of the bar in place of the title, which Back and VoiceOver still use. On a Mac the app also hides
+   *  its window's title (`titlebar.titleVisibility`). iOS only. */
+  head?: AppleBarHead | null;
   subtitle?: string;
   titleDisplay?: TitleDisplay;
   /** Draw the title and subtitle in no color: the bar keeps its size and VoiceOver still reads them. iOS only. */

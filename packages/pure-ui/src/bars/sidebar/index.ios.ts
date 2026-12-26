@@ -46,6 +46,10 @@ class HostController extends UIViewController {
     super.viewDidAppear(animated);
     this.owner?.deref()?._roomChanged();
   }
+  viewDidLayoutSubviews(): void {
+    super.viewDidLayoutSubviews();
+    this.owner?.deref()?._fitHead();
+  }
 }
 
 /** The ticks and the needle. It lies in the list, so it scrolls with the rows. */
@@ -299,6 +303,13 @@ export class AppleSidebar extends LayoutBase {
     const i = this._host?.view.safeAreaInsets;
     return { top: i?.top ?? 0, left: i?.left ?? 0, bottom: i?.bottom ?? 0, right: i?.right ?? 0 };
   }
+
+  /** A header may have what the search field, the button for what does not fit, and Back leave. */
+  _fitHead(): void {
+    const view = this._host?.view;
+    if (view?.window) this._cache.fitHead(view.bounds.size.width - view.safeAreaInsets.left - (this._search ? 300 : 130) - (this._backShown ? 50 : 0));
+  }
+  private _backShown = false;
 
   _roomChanged(): void {
     // Behind a full-screen page the host is out of the window and says 0; what it covers there has not changed.
@@ -615,6 +626,8 @@ export class AppleSidebar extends LayoutBase {
     applyNavigationItem(nav, item, { titleDisplay: 'inline', ...config }, this._cache, { validation: 'off', seen: this._seen });
     item.hidesBackButton = navigation !== 'back';
     this._setSearch(item, search ?? null);
+    this._backShown = navigation === 'back';
+    this._fitHead();
     if (nav.navigationBarHidden !== !!bar.barHidden) nav.setNavigationBarHiddenAnimated(!!bar.barHidden, false);
   }
 

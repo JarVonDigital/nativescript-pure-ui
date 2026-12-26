@@ -23,7 +23,7 @@ export function applyNavigationItem(
 
   // 1. title
   ni.title = cfg.title || null;
-  setIfSupported(ni, 'setSubtitle:', () => { ni.subtitle = cfg.subtitle || null; });
+  setIfSupported(ni, 'setSubtitle:', () => { ni.subtitle = (!cfg.head && cfg.subtitle) || null; });
 
   // 2. title display
   const td = cfg.titleDisplay ?? 'automatic';
@@ -56,6 +56,13 @@ export function applyNavigationItem(
     const nb = cache.navigation(kind, cfg.navigationTitle || (kind === 'back' ? 'Back' : 'Close'));
     lead.push(UIBarButtonItemGroup.alloc().initWithBarButtonItemsRepresentativeItem([nb] as any, null));
   }
+  if (cfg.head) {
+    const head = UIBarButtonItemGroup.alloc().initWithBarButtonItemsRepresentativeItem([cache.head(cfg.head)] as any, null);
+    head.alwaysAvailable = true; // the overflow menu cannot show it
+    lead.push(head);
+  }
+  // An empty view in the title's place keeps the name from being drawn twice.
+  if (!!cfg.head !== !!ni.titleView) ni.titleView = cfg.head ? UIView.new() : null;
   for (const g of cfg.leading ?? []) lead.push(...cache.groups(g));
   const center = (cfg.center ?? []).flatMap((g) => cache.groups(g));
   const trail = normalizeTrailing(cfg.trailing ?? []).flatMap((g) => cache.groups(g));

@@ -1,6 +1,8 @@
 // UIBarButtonItem / group / menu factory with an id cache. Handlers capture only a WeakRef owner.
 import type { AppleBarGroup, AppleBarItem, AppleBarMenu, AppleMenuItem } from '../common/types.ts';
 import { planGroupSegments, resolvePriority } from '../common/plan.ts';
+import type { AppleBarHead } from '../common/types.ts';
+import { PageHead } from './page-head.ios';
 import { has, makeBadge, priorityValue, sizedImage, symbolImage } from '../ios/api.ios';
 
 // UIBarButtonSystemItem raw values (types-ios const enum, kept as literals for isolatedModules safety).
@@ -105,6 +107,16 @@ export class BarItemCache {
     if (has(b, 'setBadge:')) (b as any).badge = makeBadge(item.badge);
   }
 
+  private pageHead?: PageHead;
+  head(head: AppleBarHead): UIBarButtonItem {
+    this.pageHead ??= new PageHead();
+    this.pageHead.update(head);
+    return this.pageHead.item;
+  }
+
+  /** The most room the bar has for its header. */
+  fitHead(room: number): void { this.pageHead?.fit(room); }
+
   navigation(kind: 'back' | 'close', title: string): UIBarButtonItem {
     let b = this.navItems.get(kind);
     const fire = () => this.events.deref()?.navigationTap(kind);
@@ -187,5 +199,6 @@ export class BarItemCache {
     this.entries.clear();
     this.latest.clear();
     this.navItems.clear();
+    this.pageHead = undefined;
   }
 }

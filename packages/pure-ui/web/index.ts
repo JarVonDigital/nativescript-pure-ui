@@ -16,6 +16,7 @@ export * from './line-tabs';
 export * from './menu';
 export * from './message-box';
 export * from './month-bars';
+export * from './page-header';
 export * from './pick';
 export * from './picture-panel';
 export * from './pull';
