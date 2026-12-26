@@ -9,6 +9,7 @@ export const REGULAR = `
   nav-arrow-left nav-arrow-right nav-arrow-up nav-arrow-down arrow-separate-vertical arrow-left arrow-right arrow-up arrow-down
   media-image-list media-image movie text text-size bold italic list align-left align-center align-right undo redo undo-circle link link-slash
   lock eye eye-closed folder folder-plus view-grid enlarge reduce zoom-in sidebar-collapse sidebar-expand square circle
+  triangle crop palette fill-color droplet-half badge-check drag view-structure-up frame-simple
 `.trim().split(/\s+/);
 
 /** Filled drawings, named with "-solid" at the end. */

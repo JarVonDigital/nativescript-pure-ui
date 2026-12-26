@@ -23,9 +23,11 @@ export const APPLE_NAMES: Record<string, IconName> = {
   link: 'link', 'personalhotspot.slash': 'link-slash', lock: 'lock', eye: 'eye', 'eye.slash': 'eye-closed', 'plus.magnifyingglass': 'zoom-in', viewfinder: 'maximize',
   'arrow.up.left.and.arrow.down.right': 'enlarge', 'arrow.down.right.and.arrow.up.left': 'reduce', 'sidebar.left': 'sidebar-collapse', 'sidebar.right': 'sidebar-expand', 'square.grid.2x2': 'view-grid',
   textformat: 'text', 'textformat.size': 'text-size', bold: 'bold', italic: 'italic', 'list.bullet': 'list', 'text.alignleft': 'align-left', 'text.aligncenter': 'align-center', 'text.alignright': 'align-right',
+  crop: 'crop', paintpalette: 'palette', 'drop.halffull': 'fill-color', 'circle.lefthalf.filled': 'droplet-half', 'arrow.up.and.down.and.arrow.left.and.right': 'drag',
+  'rectangle.split.2x2': 'view-structure-up', aspectratio: 'frame-simple', 'plus.square.on.square': 'copy', 'stop.fill': 'square', 'calendar.day.timeline.left': 'calendar',
   // Facts and small signs
   person: 'user', 'person.crop.circle': 'profile-circle', mappin: 'map-pin', clock: 'clock', doc: 'empty-page', 'info.circle': 'info-circle', checkmark: 'check', 'checkmark.circle': 'check-circle',
-  'exclamationmark.triangle': 'warning-triangle', xmark: 'xmark', star: 'star', 'star.fill': 'star-solid', square: 'square', circle: 'circle', 'arrow.up': 'arrow-up', 'arrow.down': 'arrow-down', 'arrow.left': 'arrow-left', 'arrow.right': 'arrow-right',
+  'exclamationmark.triangle': 'warning-triangle', xmark: 'xmark', star: 'star', 'star.fill': 'star-solid', square: 'square', circle: 'circle', triangle: 'triangle', 'checkmark.seal': 'badge-check', 'arrow.up': 'arrow-up', 'arrow.down': 'arrow-down', 'arrow.left': 'arrow-left', 'arrow.right': 'arrow-right',
   'chevron.left': 'nav-arrow-left', 'chevron.backward': 'nav-arrow-left', 'chevron.right': 'nav-arrow-right', 'chevron.forward': 'nav-arrow-right', 'chevron.up': 'nav-arrow-up', 'chevron.down': 'nav-arrow-down',
   'chevron.up.chevron.down': 'arrow-separate-vertical',
 };

@@ -116,7 +116,7 @@ The [component guide](packages/pure-ui/README.md) lists every part with its inpu
 
 ## Icons
 
-The library comes with 119 [Iconoir](https://iconoir.com) drawings, the same on iPhone, iPad, Mac and the web. One call before the
+The library comes with 128 [Iconoir](https://iconoir.com) drawings, the same on iPhone, iPad, Mac and the web. One call before the
 app starts shows them wherever the app asks for an icon by Apple's name, in bars, menus and pages:
 
 ```ts
