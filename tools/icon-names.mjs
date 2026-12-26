@@ -17,5 +17,6 @@ export const SOLID = ['book', 'bookmark', 'pin', 'play', 'pause', 'star'];
 
 /** What Iconoir has no drawing for, drawn on its 24 by 24 square and in its line. */
 export const OWN = {
+  'page-down': 'M4 21.4V2.6C4 2.27 4.27 2 4.6 2H16.25L20 5.75V21.4C20 21.73 19.73 22 19.4 22H4.6C4.27 22 4 21.73 4 21.4ZM16 2V6H20M12 10V17M9 14L12 17L15 14',
   target: 'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 12.01L12.01 12',
 };

@@ -54,7 +54,7 @@ export interface Quote {
             }
             @default {
               <button type="button" class="thing" (click)="show($event)">
-                <span class="chip"><pure-icon [name]="kind() === 'card' ? 'calendar' : 'empty-page'" /></span>
+                <span class="chip"><pure-icon [name]="kind() === 'card' ? 'calendar' : 'page-down'" /></span>
                 <span class="named"><strong>{{ text() }}</strong><span class="detail">{{ detail() }}</span></span>
               </button>
             }
