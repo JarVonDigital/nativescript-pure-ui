@@ -7,7 +7,7 @@ import type { Rect } from '../src/look/frame.ts';
 // ../src/look imports without extensions, as the apps' bundlers like it. Node needs them.
 registerHooks({ resolve: (name, context, next) => next(name === './look' ? './look.ts' : name, context) });
 const { bubbleCorners, bubbleRun } = await import('../src/look/chat.ts');
-const { frameLayout, keepPlace, pictureHeight, wordsOpacity } = await import('../src/look/frame.ts');
+const { frameLayout, keepPlace, pictureHeight, wordsUnder } = await import('../src/look/frame.ts');
 const { lookVars } = await import('../src/look/look.ts');
 const { ASK_WAVE, barHeights, ringTicks } = await import('../src/look/marks.ts');
 const { letGo, newPush, pullLook, pullNeedle, pullSpeed, pulled } = await import('../src/look/pull.ts');
@@ -63,7 +63,7 @@ test('frameLayout picks the menu by room and leaves the fold clear', () => {
 
 test('the picture follows the finger and keeps the same first row through a fold', () => {
   assert.deepEqual([pictureHeight(430, 114, -40), pictureHeight(430, 114, 100), pictureHeight(430, 114, 900)], [430, 330, 114]);
-  assert.deepEqual([wordsOpacity(65), wordsOpacity(500)], [0.5, 0]);
+  assert.deepEqual([wordsUnder(64, 300), wordsUnder(64, 70), wordsUnder(64, 34)], [-24, -6, 30]);
   const [phone, open] = [frameLayout(SHAPES['Duo closed']), frameLayout(SHAPES['Duo open'])];
   const there = keepPlace(312 + 136, phone, open);
   assert.deepEqual([there, keepPlace(there, open, phone), keepPlace(0, open, phone)], [136, 312 + 136, 0]);

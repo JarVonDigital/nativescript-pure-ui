@@ -112,9 +112,12 @@ export function pictureHeight(full: number, folded: number, scroll: number): num
   return Math.min(full, Math.max(folded, full - Math.max(0, scroll)));
 }
 
-/** The words on the picture are gone before it is folded; the title never is. */
-export function wordsOpacity(scroll: number): number {
-  return 1 - Math.min(1, Math.max(0, scroll / 130));
+/** The soft edge under the page's name, where the picture's words go as it folds. */
+export const NAME_EDGE = 24;
+
+/** How much of the words has gone under the page's name. The rest stays as clear, and as easy to press, as before. */
+export function wordsUnder(nameBottom: number, wordsTop: number): number {
+  return Math.max(-NAME_EDGE, Math.round(nameBottom - wordsTop));
 }
 
 /** Where to scroll after a fold or a turn, so the same row stays first. */

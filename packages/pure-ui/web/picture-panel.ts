@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, DestroyRef, ElementRef, NgZone, afterNextRender, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { NAME_EDGE, wordsUnder } from '../src/look';
 import { PureIcon } from './icon';
 import { PureKeepClear } from './keep-clear';
 import type { IconName } from '../src/icons/icons';
@@ -8,9 +9,6 @@ export interface Fact {
   value: string;
   label: string;
 }
-
-/** The soft edge under the page's name, as in the styles. */
-const EDGE = 24;
 
 /** The photo the last panel showed, so a new page's photo can fade in over it, in place. */
 let lastPhoto = '';
@@ -94,10 +92,9 @@ export class PurePicturePanel {
       destroyed.onDestroy(clear.add(this.words().nativeElement));
       zone.runOutsideAngular(() => {
         const [name, words] = [this.name().nativeElement, this.words().nativeElement];
-        // How much of the words has gone under the page's name. The rest stays as clear, and as easy to press, as before.
         const fold = () => {
-          const under = this.folds() ? name.getBoundingClientRect().bottom - words.getBoundingClientRect().top : -EDGE;
-          words.style.setProperty('--under', `${Math.max(-EDGE, Math.round(under))}px`);
+          const under = this.folds() ? wordsUnder(name.getBoundingClientRect().bottom, words.getBoundingClientRect().top) : -NAME_EDGE;
+          words.style.setProperty('--under', `${under}px`);
         };
         const size = new ResizeObserver(() => {
           this.host.style.setProperty('--tall', `${this.host.offsetHeight}px`);

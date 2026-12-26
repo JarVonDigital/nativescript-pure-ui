@@ -1,8 +1,8 @@
 import { Component, ElementRef, NO_ERRORS_SCHEMA, computed, effect, input, output, signal, untracked, viewChild } from '@angular/core';
-import { CoreTypes, type GridLayout, type Image, type View } from '@nativescript/core';
+import { CoreTypes, type GridLayout, type Image, type StackLayout, type View } from '@nativescript/core';
 import { GlassDirective } from '../directives/glass.directive';
 import { PressableDirective } from '../directives/pressable.directive';
-import { MOVE } from '../look';
+import { MOVE, NAME_EDGE, wordsUnder } from '../look';
 import { reduceMotion } from '../motion/motion';
 import { photoFit } from './photo-fit';
 
@@ -11,8 +11,8 @@ export interface Fact { icon: string; value: string; label: string }
 
 /**
  * The one thing to act on, over a photo: who, why, two or three facts and one button. The page's name stays at the top.
- * The page sets the panel's size, from `frameLayout()`. While a list scrolls, give it `pictureHeight()` and set `fade` to
- * `wordsOpacity()`: the words go, the name stays. A page action goes in with the attribute `top`; tiles with none, and sit under the button.
+ * The page sets the panel's size, from `frameLayout()`. While a list scrolls, clip it to `pictureHeight()` and call `ride()`: the
+ * words go under the name, the name stays. A page action goes in with the attribute `top`; tiles with none, and sit under the button.
  */
 @Component({
   selector: 'pure-picture-panel',
@@ -49,11 +49,11 @@ export interface Fact { icon: string; value: string; label: string }
       </AbsoluteLayout>
       <GridLayout #shade class="shade" isUserInteractionEnabled="false"></GridLayout>
       <GridLayout rows="auto,*" [padding]="padding()">
-        <GridLayout columns="*,auto" minHeight="44">
+        <GridLayout #head columns="*,auto" minHeight="44">
           <Label #name [text]="title()" class="page-name" textWrap="true" maxLines="2" verticalAlignment="center" accessibilityRole="header"></Label>
           <StackLayout col="1" orientation="horizontal" verticalAlignment="center"><ng-content select="[top]"></ng-content></StackLayout>
         </GridLayout>
-        <StackLayout #low row="1" verticalAlignment="bottom" [opacity]="fade()" [isUserInteractionEnabled]="fade() > 0.1" [accessibilityHidden]="fade() <= 0.1">
+        <StackLayout #low row="1" verticalAlignment="bottom">
           <StackLayout #words>
             @if (tag()) {
               <GridLayout #badge class="badge-on" pureGlass glassTint="--pure-picture-glass" horizontalAlignment="left"><Label [text]="tag()" class="badge-word" verticalAlignment="center"></Label></GridLayout>
@@ -97,8 +97,6 @@ export class PicturePanelComponent {
   readonly facts = input<readonly Fact[]>([]);
   readonly action = input('');
   readonly busy = input(false);
-  /** 1 shows the words, 0 hides them. */
-  readonly fade = input(1);
   readonly corner = input(22);
   /** Room for the status bar and the menu goes in here too. */
   readonly padding = input('20 22 22 22');
@@ -121,10 +119,12 @@ export class PicturePanelComponent {
   private readonly now = viewChild<ElementRef<Image>>('now');
   private readonly words = viewChild<ElementRef<View>>('words');
   private readonly badge = viewChild<ElementRef<View>>('badge');
-  private readonly low = viewChild<ElementRef<View>>('low');
+  private readonly head = viewChild<ElementRef<View>>('head');
+  private readonly low = viewChild<ElementRef<StackLayout>>('low');
   private readonly shade = viewChild<ElementRef<View>>('shade');
   private readonly name = viewChild<ElementRef<View>>('name');
   private size = { width: 0, height: 0 };
+  private edge?: CAGradientLayer;
 
   /** What lies over the top of the picture down to `y` in the window: a badge that would be under it is left out. */
   keepClear(y: number): void {
@@ -161,15 +161,40 @@ export class PicturePanelComponent {
 
   /**
    * For a page that clips the panel natively while a list scrolls, on every frame and with no change detection: the
-   * words and shade move up by `shift` to stay on the bottom edge and show at `fade`. `step` moves the name aside.
+   * words and shade move up by `shift` to stay on the bottom edge, and go under the page's name. `step` moves the name aside.
    */
-  ride(shift: number, fade: number, step = 0): void {
+  ride(shift: number, step = 0): void {
     const native = (ref?: ElementRef<View>) => ref?.nativeElement.nativeViewProtected as UIView | undefined;
     const low = native(this.low()), shade = native(this.shade()), name = this.name()?.nativeElement;
     for (const view of [low, shade]) if (view) view.transform = CGAffineTransformMakeTranslation(0, shift);
-    if (low) { low.alpha = fade; low.userInteractionEnabled = fade > 0.5; }
+    this.goUnder();
     // NativeScript's own property: a transform set natively is lost when the label is laid out again.
     if (name) name.translateX = step;
+  }
+
+  /** What has gone under the page's name is gone, for a press and for VoiceOver too. All that is still below it stays clear. */
+  private goUnder(): void {
+    const low = this.low()?.nativeElement, view = low?.nativeViewProtected as UIView | undefined, head = this.head()?.nativeElement.nativeViewProtected as UIView | undefined;
+    if (!low || !view || !head) return;
+    const { size, origin } = view.frame, under = wordsUnder(CGRectGetMaxY(head.frame), origin.y);
+    low.eachChildView((child) => {
+      const part = child.nativeViewProtected as UIView | undefined;
+      if (!part) return true;
+      const gone = CGRectGetMidY(part.frame) < under;
+      part.accessibilityElementsHidden = gone;
+      part.userInteractionEnabled = !gone && child.isUserInteractionEnabled;
+      return true;
+    });
+    if (under <= -NAME_EDGE) return void (view.layer.mask = null!);
+    // Room around the words for what they cast.
+    const room = 20, tall = size.height + room * 2, at = (y: number) => Math.min(1, Math.max(0, (y + room) / tall));
+    CATransaction.begin();
+    CATransaction.setDisableActions(true);
+    this.edge ??= softEdge();
+    this.edge.frame = CGRectMake(-room, -room, size.width + room * 2, tall);
+    this.edge.locations = NSArray.arrayWithArray([at(under), at(under + NAME_EDGE)]);
+    view.layer.mask = this.edge;
+    CATransaction.commit();
   }
 
   /** Folding changes the height on every frame. The photo keeps the size it had when the panel was open. */
@@ -198,6 +223,14 @@ export class PicturePanelComponent {
 
 /** Larger text needs the room of a narrower panel. The words here stop growing at 1.2. */
 const textScale = () => Math.max(1, Math.min(1.2, UIFontMetrics.defaultMetrics.scaledValueForValue(100) / 100));
+
+/** Clear at the top, solid below. */
+function softEdge(): CAGradientLayer {
+  const edge = CAGradientLayer.layer(), colors = NSMutableArray.alloc().initWithCapacity(2);
+  for (const c of [UIColor.clearColor, UIColor.blackColor]) colors.addObject(c.CGColor);
+  edge.colors = colors;
+  return edge;
+}
 
 function fadeIn(view: View, seconds: number): void {
   view.opacity = 0;
